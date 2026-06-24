@@ -1,0 +1,383 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+
+  .arc-wrap {
+    background: #0a0a12;
+    border: 3px solid #ff00ff;
+    border-radius: 4px;
+    padding: 0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #ff00ff40;
+  }
+
+  .arc-header {
+    background: #0f0f1e;
+    border-bottom: 2px solid #ff00ff;
+    padding: 18px 20px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .arc-header-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #00ffff;
+    letter-spacing: 0.3em;
+    margin-bottom: 8px;
+  }
+
+  .arc-header-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: #fff;
+    line-height: 1.7;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff80;
+  }
+
+  .arc-header-title span {
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff0060;
+  }
+
+  .arc-coins {
+    font-size: 10px;
+    color: #ffff00;
+    margin-top: 10px;
+    letter-spacing: 0.2em;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .arc-body { padding: 12px 14px 16px; }
+
+  .arc-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    margin: 18px 0 8px;
+    padding: 7px 10px;
+    border-left: 3px solid;
+  }
+
+  .arc-section-header i { font-size: 14px; }
+
+  .s1-h { color: #ff00ff; border-color: #ff00ff; background: #ff00ff12; }
+  .s2-h { color: #00ffff; border-color: #00ffff; background: #00ffff10; }
+  .s3-h { color: #ffff00; border-color: #ffff00; background: #ffff0010; }
+  .s4-h { color: #ff6600; border-color: #ff6600; background: #ff660010; }
+  .s5-h { color: #00ff88; border-color: #00ff88; background: #00ff8810; }
+  .s6-h { color: #ff88ff; border-color: #ff88ff; background: #ff88ff10; }
+  .s7-h { color: #ff3333; border-color: #ff3333; background: #ff333310; }
+
+  .arc-item {
+    border: 1px solid #ffffff15;
+    border-radius: 2px;
+    background: #0f0f1e;
+    margin-bottom: 5px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+
+  .arc-item:hover { border-color: #ffffff35; }
+
+  .arc-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .arc-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    min-width: 24px;
+    text-align: center;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .arc-q-text {
+    flex: 1;
+    font-size: 12px;
+    color: #e0e0e0;
+    line-height: 1.55;
+  }
+
+  .arc-q-tag {
+    display: block;
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .arc-chevron {
+    font-size: 14px;
+    color: #888;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    margin-top: 1px;
+  }
+
+  .arc-item.open .arc-chevron { transform: rotate(180deg); }
+
+  .arc-body-text {
+    display: none;
+    padding: 0 12px 11px 46px;
+    font-size: 12px;
+    line-height: 1.75;
+    border-top: 1px solid #ffffff12;
+  }
+
+  .arc-item.open .arc-body-text { display: block; }
+
+  .arc-body-text p { margin: 9px 0 0; }
+  .arc-body-text ul { margin: 6px 0 0; padding-left: 16px; }
+  .arc-body-text ul li { margin-bottom: 4px; }
+  .arc-body-text strong { color: #fff; }
+  .arc-res {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed #ffffff20;
+  }
+
+  .s1 .arc-num { color: #ff00ff; }
+  .s1 .arc-body-text { color: #ff88ff; }
+  .s2 .arc-num { color: #00ffff; }
+  .s2 .arc-body-text { color: #88ffff; }
+  .s3 .arc-num { color: #ffff00; }
+  .s3 .arc-body-text { color: #ffff88; }
+  .s4 .arc-num { color: #ff8800; }
+  .s4 .arc-body-text { color: #ffbb66; }
+  .s5 .arc-num { color: #00ff88; }
+  .s5 .arc-body-text { color: #88ffcc; }
+  .s6 .arc-num { color: #cc88ff; }
+  .s6 .arc-body-text { color: #ddaaff; }
+  .s7 .arc-num { color: #ff4444; }
+  .s7 .arc-body-text { color: #ff9999; }
+
+  .arc-footer {
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: #444;
+    padding: 12px;
+    border-top: 1px solid #ff00ff30;
+    letter-spacing: 0.1em;
+  }
+</style>
+
+<div class="arc-wrap">
+  <div class="arc-header">
+    <div class="arc-header-sub">▶ ARCADE ROLEPLAY ◀</div>
+    <div class="arc-header-title">NORMATIVA<br><span>LOCAL</span></div>
+    <div class="arc-header-sub" style="margin-top:8px;margin-bottom:0">— CASOS PRÁCTICOS —</div>
+    <div class="arc-coins">★ APRENDE DE LOS ERRORES ★</div>
+  </div>
+
+  <div class="arc-body">
+
+    <div class="arc-section-header s1-h"><i class="ti ti-clock" aria-hidden="true"></i> FICHAJE Y HORAS DE TRABAJO</div>
+
+    <div class="arc-item s1">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">01</span>
+        <span class="arc-q-text">Fichaje sin cerrar<span class="arc-q-tag">Fichaje + Horas no contabilizadas</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado ficha su entrada al empezar el turno, pero al terminar se desconecta sin editar el mensaje para añadir la hora de salida.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No cierra el fichaje correctamente.</li>
+          <li>Las horas trabajadas no quedan registradas.</li>
+          <li>Puede generar disputas sobre las horas semanales cumplidas.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Las horas de ese turno no se contabilizan al no estar cerrado el fichaje. Debe acostumbrarse a editar siempre el mensaje de entrada antes de desconectarse.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s2-h"><i class="ti ti-building-store" aria-hidden="true"></i> GESTIÓN DEL LOCAL</div>
+
+    <div class="arc-item s2">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">02</span>
+        <span class="arc-q-text">Apertura sin avisar el cambio de responsable<span class="arc-q-tag">Gestión del local + Cambio de responsable</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Quien abrió el local debe marcharse antes del cierre, pero se desconecta sin etiquetar a nadie ni anotar el cambio en el mensaje de apertura.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No etiqueta a otra persona como nuevo responsable.</li>
+          <li>No deja constancia del cambio en el mensaje de apertura.</li>
+          <li>El local queda sin responsable claro de su cierre.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe avisar siempre antes de irse, etiquetando a un compañero disponible y anotando el cambio. Si no lo hace, puede recibir un aviso por dejar el local desatendido.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s3-h"><i class="ti ti-trending-up" aria-hidden="true"></i> ASCENSOS Y SALARIOS</div>
+
+    <div class="arc-item s3">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">03</span>
+        <span class="arc-q-text">Acumular horas en un solo día para el ascenso<span class="arc-q-tag">Ascensos + Farmeo de horas</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado hace 7 horas seguidas en un único día de la semana e intenta reclamar el ascenso semanal.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>El ascenso exige horas repartidas en días distintos, no acumuladas en uno solo.</li>
+          <li>Es una forma de "farmear" horas para cumplir el requisito sin compromiso real.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> No se concede el ascenso esa semana. Debe repartir sus horas en varios días para demostrar presencia constante.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s4-h"><i class="ti ti-calendar-off" aria-hidden="true"></i> AUSENCIAS</div>
+
+    <div class="arc-item s4">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">04</span>
+        <span class="arc-q-text">Ausencia sin avisar<span class="arc-q-tag">Ausencias + Expulsión</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado deja de conectarse durante más de dos semanas sin avisar en el canal de ausencias ni dar ninguna explicación.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No notifica la ausencia con antelación.</li>
+          <li>Supera el límite de inactividad permitido sin justificar.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Se considera renuncia involuntaria y el empleado es expulsado del equipo. Si necesita ausentarse, debe avisar siempre con antelación indicando los días.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s5-h"><i class="ti ti-shield" aria-hidden="true"></i> UNIFORME Y ZONA SEGURA</div>
+
+    <div class="arc-item s5">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">05</span>
+        <span class="arc-q-text">Uso de máscara sin pertenecer a seguridad<span class="arc-q-tag">Uniforme + Zona segura + Aviso</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado de cocina entra al local con una máscara puesta porque le parece más cómodo para su personaje.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Las máscaras están totalmente prohibidas dentro del local, salvo para personal de seguridad autorizado.</li>
+          <li>Incumple la norma de mantener el rostro visible en zona segura.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Se le pide que se retire la máscara de inmediato. Si reincide, recibe un aviso documentado conforme a las normas de uniforme.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s5">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">06</span>
+        <span class="arc-q-text">Rol agresivo dentro del local<span class="arc-q-tag">Zona segura + Roles agresivos</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Dos empleados, en plena jornada, empiezan a discutir IC de forma agresiva frente a clientes, llegando casi a un enfrentamiento físico dentro del local.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Los roles agresivos o violentos están prohibidos dentro de la zona segura.</li>
+          <li>Se altera el ambiente de trabajo y la experiencia de los clientes presentes.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El rol debe detenerse de inmediato. Cualquier conflicto entre empleados debe resolverse de forma pacífica y fuera del servicio; de lo contrario, ambos reciben un aviso.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s6-h"><i class="ti ti-alert-triangle" aria-hidden="true"></i> SERVICIO Y SANCIONES</div>
+
+    <div class="arc-item s6">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">07</span>
+        <span class="arc-q-text">Olvida salir del job<span class="arc-q-tag">Servicio + /doblejob</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado cierra su fichaje en Discord al terminar el turno, pero olvida salir del trabajo dentro del juego y se desconecta con el uniforme y el job todavía activos.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>El fichaje queda cerrado pero el job sigue activo en el juego.</li>
+          <li>Si vuelve a conectarse "trabajando" sin estar realmente de servicio, puede generar confusión o sospecha de actividades ajenas al rol.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> La próxima vez que se conecte, debe usar /doblejob para quedar como desempleado temporalmente, y volver a usarlo al reincorporarse a su turno.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s6">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">08</span>
+        <span class="arc-q-text">Regalar productos sin autorización<span class="arc-q-tag">Warns + Descuentos no autorizados</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado decide regalar varias bebidas a un grupo de amigos que visita el local, sin permiso de la jefatura y sin ningún motivo de rol que lo justifique.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Regalar comida o productos sin autorización está prohibido.</li>
+          <li>No existe justificación IC ni autorización para el descuento.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El empleado recibe un aviso. Cualquier descuento o regalo debe contar siempre con autorización previa de la jefatura.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s7-h"><i class="ti ti-speakerphone" aria-hidden="true"></i> ANUNCIOS Y VEHÍCULOS</div>
+
+    <div class="arc-item s7">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">09</span>
+        <span class="arc-q-text">Uso del vehículo de empresa para fines personales<span class="arc-q-tag">Vehículos + Sanción</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado saca el coche del garaje del local para ir a visitar a un amigo al otro lado de la ciudad, sin pedir permiso a la jefatura.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No tiene permiso explícito de la jefatura para sacar el vehículo.</li>
+          <li>Lo usa para un fin personal, no para una gestión relacionada con el local.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe devolver el vehículo de inmediato. Esta conducta puede derivar en sanción, ya que el uso de vehículos de empresa es exclusivamente para trayectos logísticos autorizados.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s7">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">10</span>
+        <span class="arc-q-text">Spam de anuncios y respuesta a /ayuda<span class="arc-q-tag">Anuncios + Spam</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un empleado publica el anuncio del negocio cada 5 minutos y, además, responde directamente a un /ayuda de alguien que pregunta por el local.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Supera la frecuencia máxima permitida de anuncios (una vez por hora como máximo).</li>
+          <li>Responde a un /ayuda, algo que está prohibido; solo se debe usar /twt para ese tipo de preguntas.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe espaciar los anuncios respetando la frecuencia establecida (mínimo cada 15-30 minutos) y nunca responder directamente a un /ayuda, usando siempre /anuncionegocio o /twt según corresponda.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arc-footer">© ARCADE RP — ALL RIGHTS RESERVED — PLAY FAIR</div>
+</div>
+
+<script>
+function arcToggle(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
